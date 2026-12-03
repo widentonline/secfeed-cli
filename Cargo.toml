@@ -1,0 +1,45 @@
+[package]
+name = "secfeed-cli"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Collects RustSec, NVD and AWS security advisories into a local SQLite index and matches them against a lockfile."
+license = "MIT"
+repository = "https://github.com/widentonline/secfeed-cli"
+homepage = "https://wident.online/open-source#secfeed-cli"
+readme = "README.md"
+keywords = ["security", "advisory", "cve", "rustsec", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+
+[lib]
+name = "secfeed"
+path = "src/lib.rs"
+
+[[bin]]
+name = "secfeed"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+flate2 = { version = "1.1.11", default-features = false, features = ["rust_backend"] }
+hex = "0.4.3"
+hmac = "0.13.0"
+quick-xml = "0.42.0"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+semver = "1.0.28"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11.3"
+tar = "0.4.46"
+thiserror = "2.0.18"
+toml = "1.2.3"
+ureq = { version = "3.5.2", default-features = false, features = ["rustls", "gzip"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
